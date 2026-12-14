@@ -1,4 +1,5 @@
-const cacheName='uroky-v14'
+const cacheName='uroky-v15'
+self.onactivate=e=>e.waitUntil(caches.delete('uroky-v14'))
 self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./index.html','./icon.png'])))
 self.onfetch=e=>{
  const file=new URL('./index.html',self.location.href).href
